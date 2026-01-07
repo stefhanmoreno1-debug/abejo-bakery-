@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Abejo's Bakery</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fdf6f0;
+    color: #333;
+    scroll-behavior: smooth;
+}
+header {
+    background-color: #ff8c94;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+nav {
+    background-color: #ffaaa5;
+    padding: 10px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+.container {
+    padding: 20px;
+}
+.card {
+    background-color: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.products {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.product {
+    flex: 1;
+    min-width: 150px;
+    background-color: #fff0f3;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.product img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.product:hover {
+    transform: translateY(-5px);
+    background-color: #ffd6db;
+}
+footer {
+    background-color: #ff8c94;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+.product-detail {
+    display: none;
+    margin-top: 20px;
+}
+.product-detail.active {
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<header id="home">
+    <h1>Abejo's Bakery</h1>
+    <p>Freshly Baked with Love Every Day 🍰</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+    <!-- About Section -->
+    <div class="card" id="about">
+        <h2>About Us</h2>
+        <p>
+            Abejo's Bakery is a small local business that offers freshly baked cakes,
+            breads, and pastries made with love and quality ingredients.
+        </p>
+    </div>
+
+    <!-- Products Section -->
+    <div class="card" id="products">
+        <h2>Our Products</h2>
+        <div class="products">
+            <div class="product" onclick="showProduct('cupcakes')">
+                <img src="https://cdn.pixabay.com/photo/2017/11/27/01/31/cupcakes-2984102_1280.jpg" alt="Cupcakes">
+                <p>Cupcakes🧁</p>
+            </div>
+            <div class="product" onclick="showProduct('birthday-cakes')">
+                <img src="https://cdn.pixabay.com/photo/2017/01/20/15/06/cake-1990137_1280.jpg" alt="Birthday Cake">
+                <p>Birthday Cakes🎂</p>
+            </div>
+            <div class="product" onclick="showProduct('cookies')">
+                <img src="https://cdn.pixabay.com/photo/2017/07/16/10/43/cookies-2503043_1280.jpg" alt="Cookies">
+                <p>Cookies🍪</p>
+            </div>
+            <div class="product" onclick="showProduct('bread')">
+                <img src="https://cdn.pixabay.com/photo/2014/10/22/18/05/bread-498196_1280.jpg" alt="Bread">
+                <p>Bread🍞</p>
+            </div>
+        </div>
+
+        <!-- Product Details -->
+        <div id="cupcakes" class="product-detail">
+            <h3>Cupcakes🧁</h3>
+            <p>Delicious cupcakes topped with creamy frosting and sprinkles — perfect for any celebration! 1</p>
+        </div>
+
+        <div id="birthday-cakes" class="product-detail">
+            <h3>Birthday Cakes🎂</h3>
+            <p>Beautifully decorated and customizable birthday cakes made fresh to order. 2</p>
+        </div>
+
+        <div id="cookies" class="product-detail">
+            <h3>Cookies🍪</h3>
+            <p>Freshly baked cookies in classic and fun flavors — crisp edges, soft centers! 3</p>
+        </div>
+
+        <div id="bread" class="product-detail">
+            <h3>Bread🍞</h3>
+            <p>Warm, handmade breads baked daily — a favorite for breakfast and sandwiches. 4</p>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="card" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: <a href="mailto:abejo@email.com">abejo@email.com</a></p>
+        <p>Phone: <a href="tel:09123456789">0912 345 6789</a></p>
+        <p>Location: Cypress Dulo, Laspiñas City</p>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Abejo's Bakery. All rights reserved.
+</footer>
+
+<script>
+function showProduct(id) {
+    const details = document.querySelectorAll('.product-detail');
+    details.forEach(d => d.classList.remove('active'));
+    const selected = document.getElementById(id);
+    if (selected) selected.classList.add('active');
+    selected.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
